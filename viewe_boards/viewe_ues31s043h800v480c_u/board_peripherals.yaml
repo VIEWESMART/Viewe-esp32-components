@@ -1,0 +1,139 @@
+peripherals:
+  - name: i2c_master
+    type: i2c
+    role: master
+    config:
+      port: 0
+      pins:
+        sda: 0
+        scl: 1
+
+  - name: gpio_pa
+    type: gpio
+    role: io
+    config:
+      pin: 47
+      mode: GPIO_MODE_OUTPUT
+      default_level: 0
+
+  - name: i2s_audio_out
+    type: i2s
+    role: master
+    format: std-out
+    config:
+      port: 0
+      sample_rate_hz: 48000
+      mclk_multiple: 256
+      data_bit_width: 16
+      slot_mode: I2S_SLOT_MODE_STEREO
+      slot_mask: I2S_STD_SLOT_BOTH
+      ws_width: 16
+      bit_shift: true
+      left_align: true
+      pins:
+        mclk: 48
+        bclk: 49
+        ws: 50
+        dout: 51
+        din: 52
+
+  - name: i2s_audio_in
+    type: i2s
+    role: master
+    format: std-in
+    config:
+      port: 0
+      sample_rate_hz: 48000
+      mclk_multiple: 256
+      data_bit_width: 16
+      slot_mode: I2S_SLOT_MODE_STEREO
+      slot_mask: I2S_STD_SLOT_BOTH
+      ws_width: 16
+      bit_shift: true
+      left_align: true
+      pins:
+        mclk: 48
+        bclk: 49
+        ws: 50
+        dout: 51
+        din: 52
+
+  - name: gpio_sdcard_power
+    type: gpio
+    role: io
+    config:
+      pin: 57
+      mode: GPIO_MODE_OUTPUT
+      default_level: 1
+
+  - name: ledc_backlight
+    type: ledc
+    config:
+      gpio_num: 39
+      speed_mode: LEDC_LOW_SPEED_MODE
+      channel: 1
+      timer_sel: 1
+      freq_hz: 25000
+      duty_resolution: LEDC_TIMER_10_BIT
+      duty: 0
+      output_invert: false
+
+  - name: ledc_buzzer
+    type: ledc
+    config:
+      gpio_num: 46
+      speed_mode: LEDC_LOW_SPEED_MODE
+      channel: 0
+      timer_sel: 0
+      freq_hz: 3000
+      duty_resolution: LEDC_TIMER_13_BIT
+      duty: 0
+      output_invert: false
+
+  - name: gpio_boot_button
+    type: gpio
+    role: io
+    config:
+      pin: 61
+      mode: GPIO_MODE_INPUT
+      pull_up: true
+
+  # GPIO42
+  - name: adc_buttons
+    type: adc
+    role: oneshot
+    config:
+      unit_id: ADC_UNIT_1
+      channel_id: 0
+      atten: ADC_ATTEN_DB_0
+      bit_width: ADC_BITWIDTH_DEFAULT
+
+  - name: uart_1
+    type: uart
+    config:
+      uart_num: UART_NUM_1
+      tx_io_num: 33
+      rx_io_num: 34
+      rx_buffer_size: 2048
+      tx_buffer_size: 1024
+      uart_mode: UART_MODE_UART
+      uart_config:
+        data_bits: UART_DATA_8_BITS
+        parity: UART_PARITY_DISABLE
+        stop_bits: UART_STOP_BITS_1
+        flow_ctrl: UART_HW_FLOWCTRL_DISABLE
+
+  - name: uart_rs485
+    type: uart
+    config:
+      uart_num: UART_NUM_2
+      tx_io_num: 35
+      rx_io_num: 36
+      rx_buffer_size: 2048
+      tx_buffer_size: 1024
+      uart_mode: UART_MODE_UART
+      uart_config:
+        data_bits: UART_DATA_8_BITS
+        parity: UART_PARITY_DISABLE
+        stop_bits: UART_STOP_BITS_1
+        flow_ctrl: UART_HW_FLOWCTRL_DISABLE

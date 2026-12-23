@@ -1,0 +1,4 @@
+version: "1.0"
+description: Use the UEDX48270043 RGB panel and GT911 touch.
+apply:
+  - panel_480_272.yaml

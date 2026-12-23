@@ -1,0 +1,81 @@
+devices:
+  - name: lcd_power
+    type: power_ctrl
+    sub_type: gpio
+    peripherals:
+      - gpio_name: gpio_lcd_power
+        active_level: 1
+
+  - name: display_lcd
+    type: display_lcd
+    chip: co5300
+    sub_type: spi
+    dependencies:
+      espressif/esp_lcd_co5300: ^2.1.0
+    power_ctrl_device: lcd_power
+    config:
+      x_max: 472
+      y_max: 466
+      need_reset: true
+      io_spi_config:
+        cs_gpio_num: 12
+        dc_gpio_num: -1
+        spi_mode: 0
+        pclk_hz: 40000000
+        trans_queue_depth: 10
+        lcd_cmd_bits: 32
+        lcd_param_bits: 8
+        flags:
+          quad_mode: true
+      lcd_panel_config:
+        reset_gpio_num: 8
+        rgb_ele_order: LCD_RGB_ELEMENT_ORDER_RGB
+        bits_per_pixel: 16
+    peripherals:
+      - spi_name: spi_display
+
+  - name: lcd_touch
+    type: lcd_touch
+    chip: cst820
+    sub_type: i2c
+    dependencies:
+      viewesmart/esp_lcd_touch_cst820: ^1.0.3
+    config:
+      io_i2c_config:
+        control_phase_bytes: 1
+        lcd_cmd_bits: 8
+        lcd_param_bits: 0
+        scl_speed_hz: 400000
+        flags:
+          disable_control_phase: true
+      touch_config:
+        x_max: 472
+        y_max: 466
+        rst_gpio_num: 2
+        int_gpio_num: 4
+        levels:
+          reset: 0
+          interrupt: 0
+        flags:
+          swap_xy: false
+          mirror_x: false
+          mirror_y: false
+    peripherals:
+      - i2c_name: i2c_master
+        i2c_addr: [42]
+
+  - name: knob
+    type: knob
+    sub_type: gpio
+    config:
+      gpio_encoder_a: 6
+      gpio_encoder_b: 5
+      default_direction: 0
+
+  - name: boot_button
+    type: button
+    sub_type: gpio
+    config:
+      active_level: 0
+    peripherals:
+      - gpio_name: gpio_boot_button

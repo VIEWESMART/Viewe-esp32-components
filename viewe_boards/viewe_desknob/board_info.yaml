@@ -1,0 +1,5 @@
+board: viewe_desknob
+chip: esp32s31
+version: 1.0.0
+description: VIEWE DeskNob with 360x360 display
+manufacturer: VIEWE

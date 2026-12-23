@@ -1,0 +1,5 @@
+board: viewe_esp32_p4_pi
+chip: esp32p4
+version: 1.0.0
+description: VIEWE ESP32-P4-Pi with 1024x600 display
+manufacturer: VIEWE

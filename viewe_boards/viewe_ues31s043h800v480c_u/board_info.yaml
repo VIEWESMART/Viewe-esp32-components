@@ -1,0 +1,5 @@
+board: viewe_ues31s043h800v480c_u
+chip: esp32s31
+version: 1.0.0
+description: VIEWE UES31S043H800V480C-U with 800x480 display
+manufacturer: VIEWE

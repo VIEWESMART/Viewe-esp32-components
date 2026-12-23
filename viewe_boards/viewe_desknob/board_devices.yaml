@@ -1,0 +1,162 @@
+devices:
+  - name: display_lcd
+    type: display_lcd
+    chip: gc9b72
+    sub_type: spi
+    dependencies:
+      viewesmart/esp_lcd_gc9b72: ^1.0.0
+    config:
+      te_gpio_num: 19
+      x_max: 360
+      y_max: 360
+      need_reset: true
+      io_spi_config:
+        cs_gpio_num: 17
+        dc_gpio_num: -1
+        spi_mode: 0
+        pclk_hz: 40000000
+        trans_queue_depth: 10
+        lcd_cmd_bits: 32
+        lcd_param_bits: 8
+        flags:
+          quad_mode: true
+      lcd_panel_config:
+        reset_gpio_num: 12
+        rgb_ele_order: LCD_RGB_ELEMENT_ORDER_RGB
+        bits_per_pixel: 16
+    peripherals:
+      - spi_name: spi_display
+
+  - name: lcd_touch
+    type: lcd_touch
+    chip: cst826
+    sub_type: i2c
+    dependencies:
+      viewesmart/esp_lcd_touch_cst826: ^1.0.0
+    config:
+      io_i2c_config:
+        control_phase_bytes: 1
+        lcd_cmd_bits: 8
+        lcd_param_bits: 0
+        scl_speed_hz: 400000
+        flags:
+          disable_control_phase: true
+      touch_config:
+        x_max: 360
+        y_max: 360
+        rst_gpio_num: 8
+        int_gpio_num: 11
+        levels:
+          reset: 0
+          interrupt: 0
+        flags:
+          swap_xy: false
+          mirror_x: true
+          mirror_y: false
+    peripherals:
+      - i2c_name: i2c_touch
+        i2c_addr: [42]
+
+  - name: audio_dac
+    type: audio_codec
+    chip: es8311
+    config:
+      adc_enabled: false
+      dac_enabled: true
+      sys_cfg:
+        no_mclk: true
+    peripherals:
+      - pa_name: gpio_pa
+        active_level: 1
+      - i2s_name: i2s_audio_out
+      - i2c_name: i2c_master
+        address: 48
+        frequency: 400000
+
+  - name: audio_adc
+    type: audio_codec
+    chip: es8311
+    config:
+      adc_enabled: true
+      dac_enabled: false
+      sys_cfg:
+        no_mclk: true
+      adc_cfg:
+        label: [FC]
+    peripherals:
+      - i2s_name: i2s_audio_in
+      - i2c_name: i2c_master
+        address: 48
+        frequency: 400000
+
+  - name: lcd_brightness
+    type: ledc_ctrl
+    config:
+      default_percent: 100
+    peripherals:
+      - ledc_name: ledc_backlight
+
+  - name: fs_sdcard
+    type: fs_fat
+    sub_type: sdmmc
+    init_skip: true
+    config:
+      mount_point: /sdcard
+      vfs_config:
+        format_if_mount_failed: false
+        max_files: 5
+        allocation_unit_size: 16384
+      sub_config:
+        frequency: SDMMC_FREQ_HIGHSPEED
+        slot: SDMMC_HOST_SLOT_0
+        bus_width: 4
+        slot_flags: SDMMC_SLOT_FLAG_INTERNAL_PULLUP
+        pins:
+          clk: 24
+          cmd: 25
+          d0: 20
+          d1: 21
+          d2: 22
+          d3: 23
+
+  - name: button_ccw
+    type: button
+    sub_type: gpio
+    config:
+      active_level: 0
+    peripherals:
+      - gpio_name: gpio_button_ccw
+
+  - name: button_cw
+    type: button
+    sub_type: gpio
+    config:
+      active_level: 0
+    peripherals:
+      - gpio_name: gpio_button_cw
+
+  - name: led_strip
+    type: led_strip
+    chip: ws2812
+    sub_type: rmt
+    dependencies:
+      espressif/led_strip: ^3
+    config:
+      strip_gpio_num: 61
+      max_leds: 12
+      led_model: LED_MODEL_WS2812
+      color_component_format: LED_STRIP_COLOR_COMPONENT_FMT_GRB
+      invert_out: false
+      rmt:
+        clk_src: RMT_CLK_SRC_DEFAULT
+        resolution_hz: 10000000
+        with_dma: false
+
+  - name: fs_spiffs
+    type: fs_spiffs
+    init_skip: true
+    config:
+      base_path: /spiffs
+      partition_label: storage
+      max_files: 5
+      format_if_mount_failed: false
