@@ -1,0 +1,38 @@
+peripherals:
+  - name: i2c_master
+    type: i2c
+    role: master
+    config:
+      port: 0
+      pins:
+        sda: 1
+        scl: 3
+
+  - name: gpio_lcd_power
+    type: gpio
+    role: io
+    config:
+      pin: 17
+      mode: GPIO_MODE_OUTPUT
+      default_level: 0
+
+  - name: spi_display
+    type: spi
+    role: master
+    config:
+      spi_bus_config:
+        spi_port: SPI2_HOST
+        sclk_io_num: 10
+        mosi_io_num: 13
+        miso_io_num: 11
+        quadwp_io_num: 14
+        quadhd_io_num: 9
+        max_transfer_sz: 439904
+
+  - name: gpio_boot_button
+    type: gpio
+    role: io
+    config:
+      pin: 0
+      mode: GPIO_MODE_INPUT
+      pull_up: true

@@ -1,0 +1,114 @@
+devices:
+  - name: display_lcd
+    type: display_lcd
+    chip: st7262
+    sub_type: rgb
+    config:
+      bits_per_pixel: 16
+      need_reset: true
+      rgb_panel_config:
+        clk_src: LCD_CLK_SRC_DEFAULT
+        data_width: 16
+        in_color_format: LCD_COLOR_FMT_RGB565
+        out_color_format: LCD_COLOR_FMT_RGB565
+        num_fbs: 1
+        bounce_buffer_size_px: 19200
+        dma_burst_size: 64
+        pclk_gpio_num: 42
+        de_gpio_num: 40
+        vsync_gpio_num: 41
+        hsync_gpio_num: 39
+        disp_gpio_num: -1
+        data_gpio_nums: [8, 3, 46, 9, 1, 5, 6, 7, 15, 16, 4, 45, 48, 47, 21, 14]
+        timings:
+          pclk_hz: 16000000
+          h_res: 800
+          v_res: 480
+          hsync_pulse_width: 4
+          hsync_back_porch: 40
+          hsync_front_porch: 20
+          vsync_pulse_width: 4
+          vsync_back_porch: 16
+          vsync_front_porch: 16
+          flags:
+            pclk_active_neg: true
+        flags:
+          fb_in_psram: true
+
+  # Release RST before BMGR probes either GT911 address.
+  - name: touch_reset
+    type: power_ctrl
+    sub_type: custom
+    peripherals:
+      - name: gpio_touch_reset
+
+  - name: lcd_touch
+    type: lcd_touch
+    chip: gt911
+    sub_type: i2c
+    power_ctrl_device: touch_reset
+    dependencies:
+      espressif/esp_lcd_touch_gt911: ^1
+    config:
+      io_i2c_config:
+        control_phase_bytes: 1
+        lcd_cmd_bits: 16
+        lcd_param_bits: 0
+        scl_speed_hz: 100000
+        flags:
+          disable_control_phase: true
+      touch_config:
+        x_max: 800
+        y_max: 480
+        rst_gpio_num: -1  # GPIO38 is sequenced by touch_reset.
+        int_gpio_num: -1
+        levels:
+          reset: 0
+          interrupt: 0
+        flags:
+          swap_xy: false
+          mirror_x: false
+          mirror_y: false
+    peripherals:
+      - i2c_name: i2c_master
+        i2c_addr: [186, 40]
+
+  - name: lcd_brightness
+    type: ledc_ctrl
+    config:
+      default_percent: 100
+    peripherals:
+      - ledc_name: ledc_backlight
+
+  - name: fs_sdcard
+    type: fs_fat
+    sub_type: spi
+    init_skip: true
+    config:
+      mount_point: /sdcard
+      vfs_config:
+        format_if_mount_failed: false
+        max_files: 5
+        allocation_unit_size: 16384
+      sub_config:
+        frequency: SDMMC_FREQ_DEFAULT
+        cs_gpio_num: 10
+    peripherals:
+      - spi_name: spi_sdcard
+
+  - name: boot_button
+    type: button
+    sub_type: gpio
+    config:
+      active_level: 0
+    peripherals:
+      - gpio_name: gpio_boot_button
+
+  - name: fs_spiffs
+    type: fs_spiffs
+    init_skip: true
+    config:
+      base_path: /spiffs
+      partition_label: storage
+      max_files: 5
+      format_if_mount_failed: false

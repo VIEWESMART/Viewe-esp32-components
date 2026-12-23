@@ -1,0 +1,110 @@
+peripherals:
+  # Also used by QMI8658A (INT1 GPIO42) and AXP2101 (V2, 7-bit 0x34).
+  - name: i2c_master
+    type: i2c
+    role: master
+    config:
+      port: 0
+      pins:
+        sda: 8
+        scl: 9
+
+  - name: spi_display
+    type: spi
+    role: master
+    config:
+      spi_bus_config:
+        spi_port: SPI2_HOST
+        sclk_io_num: 10
+        mosi_io_num: 12
+        miso_io_num: 13
+        quadwp_io_num: 15
+        quadhd_io_num: 14
+        max_transfer_sz: 259200
+
+  - name: gpio_pa
+    type: gpio
+    role: io
+    config:
+      pin: 45
+      mode: GPIO_MODE_OUTPUT
+      default_level: 0
+
+  - name: i2s_audio_out
+    type: i2s
+    role: master
+    format: std-out
+    config:
+      port: 0
+      sample_rate_hz: 48000
+      mclk_multiple: 384
+      data_bit_width: 16
+      slot_mode: I2S_SLOT_MODE_STEREO
+      slot_mask: I2S_STD_SLOT_BOTH
+      ws_width: 16
+      bit_shift: true
+      left_align: true
+      pins:
+        mclk: 48
+        bclk: 21
+        ws: 17
+        dout: 16
+        din: 18
+
+  - name: i2s_audio_in
+    type: i2s
+    role: master
+    format: std-in
+    config:
+      port: 0
+      sample_rate_hz: 48000
+      mclk_multiple: 384
+      data_bit_width: 16
+      slot_mode: I2S_SLOT_MODE_STEREO
+      slot_mask: I2S_STD_SLOT_BOTH
+      ws_width: 16
+      bit_shift: true
+      left_align: true
+      pins:
+        mclk: 48
+        bclk: 21
+        ws: 17
+        dout: 16
+        din: 18
+
+  - name: ledc_backlight
+    type: ledc
+    config:
+      gpio_num: 46
+      speed_mode: LEDC_LOW_SPEED_MODE
+      channel: 0
+      timer_sel: 0
+      freq_hz: 4000
+      duty_resolution: LEDC_TIMER_8_BIT
+      duty: 0
+      output_invert: false
+
+  - name: gpio_power_off
+    type: gpio
+    role: io
+    config:
+      pin: 47
+      mode: GPIO_MODE_OUTPUT
+      default_level: 0
+
+  # GPIO1
+  - name: adc_battery
+    type: adc
+    role: oneshot
+    config:
+      unit_id: ADC_UNIT_1
+      channel_id: 0
+      atten: ADC_ATTEN_DB_12
+      bit_width: ADC_BITWIDTH_DEFAULT
+
+  - name: gpio_imu_int1
+    type: gpio
+    role: io
+    config:
+      pin: 42
+      mode: GPIO_MODE_INPUT

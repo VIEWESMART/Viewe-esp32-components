@@ -1,0 +1,5 @@
+board: viewe_smartring_plus
+chip: esp32s3
+version: 1.0.0
+description: VIEWE SmartRing Plus B with 360x360 display
+manufacturer: VIEWE

@@ -1,0 +1,5 @@
+board: viewe_knob_15_md50et
+chip: esp32s3
+version: 1.0.0
+description: VIEWE Knob 15 MD50ET with 472x466 display
+manufacturer: VIEWE

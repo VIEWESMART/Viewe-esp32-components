@@ -1,0 +1,111 @@
+devices:
+  - name: display_lcd
+    type: display_lcd
+    chip: gc9503
+    sub_type: rgb_3wire_spi
+    dependencies:
+      espressif/esp_lcd_gc9503: ^3
+      espressif/esp_lcd_panel_io_additions: ^1
+    config:
+      bits_per_pixel: 16
+      need_reset: true
+      rgb_panel_config:
+        clk_src: LCD_CLK_SRC_DEFAULT
+        data_width: 16
+        in_color_format: LCD_COLOR_FMT_RGB565
+        out_color_format: LCD_COLOR_FMT_RGB565
+        num_fbs: 3
+        bounce_buffer_size_px: 9600
+        dma_burst_size: 64
+        pclk_gpio_num: 21
+        de_gpio_num: 18
+        vsync_gpio_num: 17
+        hsync_gpio_num: 16
+        disp_gpio_num: -1
+        data_gpio_nums: [4, 3, 2, 1, 0, 10, 9, 8, 7, 6, 5, 15, 14, 13, 12, 11]
+        timings:
+          pclk_hz: 18000000
+          h_res: 480
+          v_res: 480
+          hsync_pulse_width: 32
+          hsync_back_porch: 10
+          hsync_front_porch: 16
+          vsync_pulse_width: 12
+          vsync_back_porch: 15
+          vsync_front_porch: 3
+          flags:
+            pclk_active_neg: false
+        flags:
+          fb_in_psram: true
+      io_3wire_spi_config:
+        line_config:
+          cs_gpio_num: 39
+          scl_gpio_num: 48
+          sda_gpio_num: 47
+        expect_clk_speed: 500000
+        spi_mode: 0
+        lcd_cmd_bytes: 1
+        lcd_param_bytes: 1
+        flags:
+          use_dc_bit: true
+          del_keep_cs_inactive: true
+      lcd_panel_config:
+        reset_gpio_num: -1
+        rgb_ele_order: LCD_RGB_ELEMENT_ORDER_BGR
+        bits_per_pixel: 18
+        auto_del_panel_io: true
+
+  - name: lcd_touch
+    type: lcd_touch
+    chip: ft5x06
+    sub_type: i2c
+    dependencies:
+      espressif/esp_lcd_touch_ft5x06: ^1
+    config:
+      io_i2c_config:
+        control_phase_bytes: 1
+        lcd_cmd_bits: 8
+        lcd_param_bits: 0
+        scl_speed_hz: 400000
+        flags:
+          disable_control_phase: true
+      touch_config:
+        x_max: 480
+        y_max: 480
+        rst_gpio_num: -1
+        int_gpio_num: -1
+        levels:
+          reset: 0
+          interrupt: 0
+        flags:
+          swap_xy: false
+          mirror_x: false
+          mirror_y: false
+    peripherals:
+      - i2c_name: i2c_master
+        i2c_addr: [112]
+
+  - name: lcd_brightness
+    type: ledc_ctrl
+    config:
+      default_percent: 100
+    peripherals:
+      - ledc_name: ledc_backlight
+
+  # GPIO47 becomes SD CS after GC9503 releases the 3-wire interface.
+  - name: fs_sdcard
+    type: fs_fat
+    sub_type: spi
+    init_skip: true
+    depends_on: display_lcd
+    config:
+      mount_point: /sdcard
+      vfs_config:
+        format_if_mount_failed: false
+        max_files: 8
+        allocation_unit_size: 16384
+      sub_config:
+        frequency: SDMMC_FREQ_DEFAULT
+        cs_gpio_num: 47
+    peripherals:
+      - spi_name: spi_sdcard

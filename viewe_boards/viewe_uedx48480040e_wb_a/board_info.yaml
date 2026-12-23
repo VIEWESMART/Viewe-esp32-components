@@ -1,0 +1,5 @@
+board: viewe_uedx48480040e_wb_a
+chip: esp32s3
+version: 1.0.0
+description: VIEWE UEDX48480040E-WB-A with 480x480 display
+manufacturer: VIEWE

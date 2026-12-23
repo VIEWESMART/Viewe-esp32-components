@@ -1,0 +1,119 @@
+peripherals:
+  - name: i2c_master
+    type: i2c
+    role: master
+    config:
+      port: 0
+      pins:
+        sda: 40
+        scl: 35
+
+  - name: i2c_touch
+    type: i2c
+    role: master
+    config:
+      port: 1
+      pins:
+        sda: 10
+        scl: 9
+
+  - name: spi_display
+    type: spi
+    role: master
+    config:
+      spi_bus_config:
+        spi_port: SPI2_HOST
+        sclk_io_num: 18
+        mosi_io_num: 16
+        miso_io_num: 15
+        quadwp_io_num: 14
+        quadhd_io_num: 13
+        max_transfer_sz: 7200
+
+  - name: gpio_pa
+    type: gpio
+    role: io
+    config:
+      pin: 47
+      mode: GPIO_MODE_OUTPUT
+      default_level: 0
+
+  - name: i2s_audio_out
+    type: i2s
+    role: master
+    format: std-out
+    config:
+      port: 0
+      sample_rate_hz: 48000
+      mclk_multiple: 256
+      data_bit_width: 16
+      slot_mode: I2S_SLOT_MODE_STEREO
+      slot_mask: I2S_STD_SLOT_BOTH
+      ws_width: 16
+      bit_shift: true
+      left_align: true
+      pins:
+        mclk: -1
+        bclk: 43
+        ws: 45
+        dout: 46
+        din: 44
+
+  - name: i2s_audio_in
+    type: i2s
+    role: master
+    format: std-in
+    config:
+      port: 0
+      sample_rate_hz: 48000
+      mclk_multiple: 256
+      data_bit_width: 16
+      slot_mode: I2S_SLOT_MODE_STEREO
+      slot_mask: I2S_STD_SLOT_BOTH
+      ws_width: 16
+      bit_shift: true
+      left_align: true
+      pins:
+        mclk: -1
+        bclk: 43
+        ws: 45
+        dout: 46
+        din: 44
+
+  - name: ledc_backlight
+    type: ledc
+    config:
+      gpio_num: 7
+      speed_mode: LEDC_LOW_SPEED_MODE
+      channel: 1
+      timer_sel: 0
+      freq_hz: 5000
+      duty_resolution: LEDC_TIMER_10_BIT
+      duty: 0
+      output_invert: false
+
+  - name: gpio_button_ccw
+    type: gpio
+    role: io
+    config:
+      pin: 3
+      mode: GPIO_MODE_INPUT
+      pull_up: true
+
+  - name: gpio_button_cw
+    type: gpio
+    role: io
+    config:
+      pin: 2
+      mode: GPIO_MODE_INPUT
+      pull_up: true
+
+  # GPIO51
+  - name: adc_battery
+    type: adc
+    role: oneshot
+    config:
+      unit_id: ADC_UNIT_2
+      channel_id: 1
+      atten: ADC_ATTEN_DB_0
+      bit_width: ADC_BITWIDTH_DEFAULT

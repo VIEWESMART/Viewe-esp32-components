@@ -1,0 +1,5 @@
+version: "1.0"
+description: Use the 800x1280 ILI9881C DSI panel and GT911 touch.
+apply:
+  - panel_800_1280_ili9881c.yaml
+  - setup_panel_800_1280_ili9881c.c
